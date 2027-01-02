@@ -675,7 +675,7 @@ mod tests {
         assert!(!report.success);
         let rollback = report.rollback_result.expect("rollback result");
         assert!(!rollback.final_state_restored);
-        assert!(!rollback.errors.is_empty());
+        assert_ne!(rollback.errors.len(), 0);
     }
 
     #[test]
